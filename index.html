@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SWT Agency | Premium Websites for Cafes & Restaurants</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* --- CSS Variables & Reset --- */
+        :root {
+            --black: #0a0a0a;
+            --white: #ffffff;
+            --beige: #f5f2eb;
+            --gold: #d4af37;
+            --gold-hover: #b8962c;
+            --dark-gray: #1a1a1a;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--black);
+            background-color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- UI Components --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            font-size: 1rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-gold {
+            background-color: var(--gold);
+            color: var(--white);
+            border: 1px solid var(--gold);
+        }
+
+        .btn-gold:hover {
+            background-color: var(--gold-hover);
+            border-color: var(--gold-hover);
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--white);
+            border: 1px solid var(--white);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--white);
+            color: var(--black);
+            transform: translateY(-3px);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--black);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 4rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- Navbar --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 0;
+            z-index: 1000;
+            transition: all 0.4s ease;
+            background: transparent;
+        }
+
+        nav.scrolled {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        /* --- 1. Hero Section --- */
+        #hero {
+            height: 100vh;
+            background: linear-gradient(rgba(10, 10, 10, 0.6), rgba(10, 10, 10, 0.8)), url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-bottom: 40px;
+            color: #ddd;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        /* --- 2. About Section --- */
+        #about {
+            padding: 100px 0;
+            background-color: var(--white);
+            text-align: center;
+        }
+
+        .about-text {
+            font-size: 1.5rem;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            color: #333;
+        }
+
+        .about-brand {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        /* --- 3. Portfolio Section --- */
+        #portfolio {
+            padding: 100px 0;
+            background-color: var(--beige);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .portfolio-card {
+            background: var(--white);
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.4s ease;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .portfolio-img-wrap {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .portfolio-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .portfolio-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .portfolio-info {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .portfolio-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .portfolio-info p {
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        /* --- 4. 30 Days Offer Section --- */
+        #offer {
+            padding: 100px 0;
+            background-color: var(--dark-gray);
+            color: var(--white);
+            text-align: center;
+            border-top: 2px solid var(--gold);
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .offer-title {
+            color: var(--gold);
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .offer-text {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        /* --- 5. Free Trial Section --- */
+        #trial {
+            padding: 100px 0;
+            background-color: var(--white);
+            text-align: center;
+            position: relative;
+        }
+
+        .trial-badge {
+            display: inline-block;
+            background-color: var(--gold);
+            color: var(--white);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(212, 175, 55, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+        }
+
+        .trial-text {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            color: #444;
+            line-height: 1.8;
+        }
+
+        /* --- 6. Maintenance Section (Glassmorphism) --- */
+        #maintenance {
+            padding: 100px 0;
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1920&q=80') center/cover fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            padding: 60px 40px;
+            border-radius: 8px;
+            text-align: center;
+            max-width: 700px;
+            color: var(--white);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        .glass-card h2 {
+            color: var(--gold);
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        /* --- 7. Contact Section --- */
+        #contact {
+            padding: 100px 0;
+            background-color: var(--beige);
+            text-align: center;
+        }
+
+        .contact-box {
+            background-color: var(--white);
+            padding: 60px 40px;
+            max-width: 600px;
+            margin: 0 auto;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+            border-radius: 4px;
+            border-top: 4px solid var(--gold);
+        }
+
+        .phone-number {
+            font-size: 2.5rem;
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            display: block;
+            margin: 20px 0;
+            font-weight: 700;
+            transition: color 0.3s;
+        }
+
+        .phone-number:hover {
+            color: var(--black);
+        }
+
+        /* --- 8. Footer --- */
+        footer {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--white);
+        }
+        
+        .footer-logo span {
+            color: var(--gold);
+        }
+
+        .footer-text {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem; }
+            .hero-subtitle { font-size: 1rem; }
+            .hero-buttons { flex-direction: column; }
+            .section-title { font-size: 2rem; }
+            .offer-title { font-size: 2.2rem; }
+            .glass-card { padding: 40px 20px; }
+            .phone-number { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">SWT<span>.</span></a>
+            <a href="#contact" class="btn btn-gold" style="padding: 10px 24px; font-size: 0.85rem;">Contact Us</a>
+        </div>
+    </nav>
+
+    <section id="hero">
+        <div class="hero-content" data-aos="fade-up" data-aos-duration="1000">
+            <h1 class="hero-title">Professional Websites for Cafes & Restaurants</h1>
+            <p class="hero-subtitle">Grow your business with a stunning, high-converting website that attracts more customers and drives reservations.</p>
+            <div class="hero-buttons">
+                <a href="#trial" class="btn btn-gold">Get Free Trial Website</a>
+                <a href="#contact" class="btn btn-outline">Contact Now</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container" data-aos="fade-up">
+            <p class="about-text">"We build modern, high-converting websites specially designed to elevate the digital presence of cafes and restaurants."</p>
+            <p class="about-brand">An <span style="color: var(--black); font-weight: 700;">SWT Agency</span> Creation</p>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Selected Works</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Premium digital experiences crafted for the culinary industry.</p>
+            
+            <div class="portfolio-grid">
+                <div class="portfolio-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="portfolio-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="Cafe Website Mockup">
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>The Artisan Roastery</h3>
+                        <p>Web Design / Menu Integration</p>
+                    </div>
+                </div>
+                <div class="portfolio-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="portfolio-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="Restaurant Website Mockup">
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>Lumina Fine Dining</h3>
+                        <p>Premium UI / Booking System</p>
+                    </div>
+                </div>
+                <div class="portfolio-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="portfolio-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1522542550221-31fd19575a2d?auto=format&fit=crop&w=800&q=80" alt="Coffee Shop Website Mockup">
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>Bistro & Co.</h3>
+                        <p>E-commerce / Local Delivery</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="offer">
+        <div class="container" data-aos="zoom-in" data-aos-duration="800">
+            <h2 class="offer-title">Limited 30 Days Offer</h2>
+            <p class="offer-text">We will build your bespoke website strictly according to your budget for the next 30 days. Don't miss the opportunity to upgrade your digital storefront.</p>
+        </div>
+    </section>
+
+    <section id="trial">
+        <div class="container" data-aos="fade-up">
+            <div class="trial-badge">Free Trial Available</div>
+            <h2 class="section-title">Try Before You Buy</h2>
+            <p class="trial-text">Get a <strong>FREE</strong> sample website tailored for your business. We design a concept based on your brand. If you love the design, we proceed with an advance payment and launch your premium website live.</p>
+            <a href="#contact" class="btn btn-gold">Request Your Sample</a>
+        </div>
+    </section>
+
+    <section id="maintenance">
+        <div class="container">
+            <div class="glass-card" data-aos="flip-up" data-aos-duration="1000">
+                <h2>Peace of Mind Maintenance</h2>
+                <p style="font-size: 1.1rem; font-weight: 300; line-height: 1.8;">A transparent monthly maintenance fee applies to keep your website live, updated, completely secure, and running smoothly 24/7. Focus on your restaurant; we handle the tech.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container" data-aos="fade-up">
+            <div class="contact-box">
+                <h2 class="section-title" style="margin-bottom: 0;">Let's Talk</h2>
+                <p style="color: #666; margin-top: 10px;">Ready to elevate your cafe's online presence?</p>
+                
+                <a href="tel:9399421819" class="phone-number">9399421819</a>
+                
+                <a href="tel:9399421819" class="btn btn-gold" style="width: 100%; margin-top: 20px;">Call Now to Grow Your Cafe Online</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-logo">SWT<span>.</span> Agency</div>
+            <p class="footer-text">&copy; 2026 SWT Agency. Premium Web Design for the Hospitality Industry.</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize Animations
+        AOS.init({
+            once: true,
+            offset: 100
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
